@@ -57,6 +57,7 @@ bool VehicleGPSPosition::Start()
 {
 	// force initial updates
 	ParametersUpdate(true);
+	_publish_target_gnss = _param_sens_gps_tgt_en.get();
 
 	ScheduleNow();
 
@@ -207,12 +208,49 @@ void VehicleGPSPosition::Run()
 			}
 
 			_vehicle_gps_position_pub.publish(gps_output);
+
+			if (_publish_target_gnss) {
+				PublishTargetGnss(gps_output);
+			}
 		}
 	}
 
 	ScheduleDelayed(300_ms); // backup schedule
 
 	perf_end(_cycle_perf);
+}
+
+void VehicleGPSPosition::PublishTargetGnss(const sensor_gps_s &gps)
+{
+	if (gps.fix_type < sensor_gps_s::FIX_TYPE_3D ||
+	    !math::isInRange(gps.latitude_deg, -90.0, 90.0) ||
+	    !math::isInRange(gps.longitude_deg, -180.0, 180.0) ||
+	    !PX4_ISFINITE(gps.altitude_msl_m) ||
+	    !PX4_ISFINITE(gps.eph) || gps.eph <= 0.f ||
+	    !PX4_ISFINITE(gps.epv) || gps.epv <= 0.f) {
+		return;
+	}
+
+	target_gnss_s target{};
+	target.timestamp = hrt_absolute_time();
+	target.timestamp_sample = gps.timestamp_sample != 0 ? gps.timestamp_sample : gps.timestamp;
+	target.latitude_deg = gps.latitude_deg;
+	target.longitude_deg = gps.longitude_deg;
+	target.altitude_msl_m = static_cast<float>(gps.altitude_msl_m);
+	target.eph = gps.eph;
+	target.epv = gps.epv;
+	target.abs_pos_updated = true;
+
+	if (gps.vel_ned_valid && PX4_ISFINITE(gps.vel_n_m_s) && PX4_ISFINITE(gps.vel_e_m_s) &&
+	    PX4_ISFINITE(gps.vel_d_m_s) && PX4_ISFINITE(gps.s_variance_m_s) && gps.s_variance_m_s > 0.f) {
+		target.vel_n_m_s = gps.vel_n_m_s;
+		target.vel_e_m_s = gps.vel_e_m_s;
+		target.vel_d_m_s = gps.vel_d_m_s;
+		target.s_acc_m_s = gps.s_variance_m_s;
+		target.vel_ned_updated = true;
+	}
+
+	_target_gnss_out_pub.publish(target);
 }
 
 void VehicleGPSPosition::PrintStatus()

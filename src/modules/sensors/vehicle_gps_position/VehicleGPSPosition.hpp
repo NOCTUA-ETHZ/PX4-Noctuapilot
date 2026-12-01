@@ -46,6 +46,7 @@
 #include <uORB/topics/parameter_update.h>
 #include <uORB/topics/sensor_gps.h>
 #include <uORB/topics/pps_capture.h>
+#include <uORB/topics/target_gnss.h>
 
 #include "gps_blending.hpp"
 #include "PpsTimeSync.hpp"
@@ -70,6 +71,7 @@ private:
 	void Run() override;
 
 	void ParametersUpdate(bool force = false);
+	void PublishTargetGnss(const sensor_gps_s &gps);
 
 	// defines used to specify the mask position for use of different accuracy metrics in the GPS blending algorithm
 	static constexpr uint8_t BLEND_MASK_USE_SPD_ACC  = 1;
@@ -82,6 +84,8 @@ private:
 		      "GPS_MAX_RECEIVERS must match to GPS_MAX_RECEIVERS_BLEND");
 
 	uORB::Publication<sensor_gps_s> _vehicle_gps_position_pub{ORB_ID(vehicle_gps_position)};
+	uORB::Publication<target_gnss_s> _target_gnss_out_pub{ORB_ID(target_gnss_out)};
+	bool _publish_target_gnss{false};
 
 	uORB::SubscriptionInterval _parameter_update_sub{ORB_ID(parameter_update), 1_s};
 
@@ -116,7 +120,8 @@ private:
 		(ParamFloat<px4::params::SENS_GPS1_OFFY>) _param_sens_gps1_offy,
 		(ParamFloat<px4::params::SENS_GPS1_OFFZ>) _param_sens_gps1_offz,
 		(ParamInt<px4::params::SENS_GPS0_DELAY>) _param_sens_gps0_delay,
-		(ParamInt<px4::params::SENS_GPS1_DELAY>) _param_sens_gps1_delay
+		(ParamInt<px4::params::SENS_GPS1_DELAY>) _param_sens_gps1_delay,
+		(ParamBool<px4::params::SENS_GPS_TGT_EN>) _param_sens_gps_tgt_en
 	)
 };
 }; // namespace sensors

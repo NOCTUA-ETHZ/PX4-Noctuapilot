@@ -220,6 +220,7 @@ set(msg_files
 	SensorAirflow.msg
 	SystemPower.msg
 	TakeoffStatus.msg
+	TargetGnss.msg
 	TaskStackInfo.msg
 	TecsStatus.msg
 	TelemetryStatus.msg
@@ -297,7 +298,6 @@ endif()
 
 if(CONFIG_MODULES_VISION_TARGET_ESTIMATOR)
 	list(APPEND msg_files
-		TargetGnss.msg
 		VteInput.msg
 		VtePosition.msg
 		VteOrientation.msg

@@ -5,6 +5,17 @@ module_name: vehicle_gps_position
 parameters:
     - group: Sensors
       definitions:
+        SENS_GPS_TGT_EN:
+            description:
+                short: Enable docking target GNSS publishing
+                long: |
+                    Publish this autopilot's GNSS as target_gnss_out.
+                    Select Docking Target (15) on the radio's MAVLink instance
+                    and use MAVLink 2 to transmit TARGET_ABSOLUTE.
+            type: boolean
+            default: false
+            reboot_required: true
+
         SENS_GPS_MASK:
             description:
                 short: Multi GPS Blending Control Mask

@@ -2121,6 +2121,17 @@ Mavlink::configure_streams_to_default(const char *configure_single_stream)
 #endif // !CONSTRAINED_FLASH
 		break;
 
+	case MAVLINK_MODE_DOCKING_TARGET:
+#if defined(MAVLINK_MSG_ID_TARGET_ABSOLUTE)
+		configure_stream_local("TARGET_ABSOLUTE", 5.0f);
+#else
+		if (!configure_single_stream) {
+			PX4_ERR("Docking Target mode requires a MAVLink dialect with TARGET_ABSOLUTE");
+			ret = -1;
+		}
+#endif
+		break;
+
 	default:
 		ret = -1;
 		break;
@@ -2374,6 +2385,9 @@ Mavlink::task_main(int argc, char *argv[])
 
 					} else if (strcmp(myoptarg, "distance_sensor") == 0) {
 						_mode = MAVLINK_MODE_DISTANCE_SENSOR;
+
+					} else if (strcmp(myoptarg, "docking_target") == 0) {
+						_mode = MAVLINK_MODE_DOCKING_TARGET;
 
 					} else {
 						PX4_ERR("invalid mode");
@@ -3755,7 +3769,7 @@ $ mavlink stream -u 14556 -s HIGHRES_IMU -r 50
 	PRINT_MODULE_USAGE_PARAM_INT('o', 14550, 0, 65536, "Select UDP Network Port (remote)", true);
 	PRINT_MODULE_USAGE_PARAM_STRING('t', "127.0.0.1", nullptr, "Partner IP (broadcasting can be enabled via -p flag)", true);
 #endif
-	PRINT_MODULE_USAGE_PARAM_STRING('m', "normal", "custom|camera|onboard|osd|magic|config|iridium|minimal|extvision|extvisionmin|gimbal|onboard_low_bandwidth|uavionix|low_bandwidth|distance_sensor",
+	PRINT_MODULE_USAGE_PARAM_STRING('m', "normal", "custom|camera|onboard|osd|magic|config|iridium|minimal|extvision|extvisionmin|gimbal|onboard_low_bandwidth|uavionix|low_bandwidth|distance_sensor|docking_target",
 					"Mode: sets default streams and rates", true);
 	PRINT_MODULE_USAGE_PARAM_STRING('n', nullptr, "<interface_name>", "wifi/ethernet interface name", true);
 #if defined(CONFIG_NET_IGMP) && defined(CONFIG_NET_ROUTE)

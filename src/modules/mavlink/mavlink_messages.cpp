@@ -120,6 +120,9 @@
 #include "streams/STORAGE_INFORMATION.hpp"
 #include "streams/SYS_STATUS.hpp"
 #include "streams/SYSTEM_TIME.hpp"
+#if defined(MAVLINK_MSG_ID_TARGET_ABSOLUTE)
+#include "streams/TARGET_ABSOLUTE.hpp"
+#endif
 #include "streams/TIME_ESTIMATE_TO_TARGET.hpp"
 #include "streams/TIMESYNC.hpp"
 #include "streams/VFR_HUD.hpp"
@@ -321,6 +324,9 @@ static const StreamListItem streams_list[] = {
 #if defined(TIME_ESTIMATE_TO_TARGET_HPP)
 	create_stream_list_item<MavlinkStreamTimeEstimateToTarget>(),
 #endif // TIME_ESTIMATE_TO_TARGET_HPP
+#if defined(TARGET_ABSOLUTE_HPP)
+	create_stream_list_item<MavlinkStreamTargetAbsolute>(),
+#endif // TARGET_ABSOLUTE_HPP
 #if defined(TIMESYNC_HPP)
 	create_stream_list_item<MavlinkStreamTimesync>(),
 #endif // TIMESYNC_HPP

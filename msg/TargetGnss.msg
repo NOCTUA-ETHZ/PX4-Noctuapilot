@@ -1,7 +1,7 @@
 # Landing target GNSS position in WGS84 coordinates, and optional NED velocity, from a target-mounted receiver.
 #
-# Published by: mavlink_receiver (when decoding TARGET_ABSOLUTE with position/velocity capability bits set).
-# Subscribed by: vision_target_estimator (VTEPosition).
+# target_gnss carries received TARGET_ABSOLUTE measurements to the vision target estimator.
+# target_gnss_out carries this autopilot's GNSS measurements to the TARGET_ABSOLUTE stream.
 #
 # abs_pos_updated / vel_ned_updated tell the estimator which fields in this sample are fresh.
 
@@ -24,3 +24,5 @@ float32 vel_d_m_s # [m/s] GNSS Down velocity
 float32 s_acc_m_s # [m/s] GNSS speed accuracy estimate
 
 bool vel_ned_updated # True if NED velocity is updated
+
+# TOPICS target_gnss target_gnss_out
