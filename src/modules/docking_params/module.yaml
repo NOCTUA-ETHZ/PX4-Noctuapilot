@@ -1,0 +1,81 @@
+module_name: docking_params
+parameters:
+- group: Noctua Docking
+  definitions:
+    DCK_APP_Z:
+      description:
+        short: Approach offset below target, positive NED down
+      type: float
+      default: 3.0
+      unit: m
+      min: 0.0
+      max: 100.0
+      decimal: 2
+    DCK_APP_ACC:
+      description:
+        short: Approach completion 3D tolerance
+      type: float
+      default: 0.75
+      unit: m
+      min: 0.01
+      max: 20.0
+      decimal: 2
+    DCK_NEAR_VEL:
+      description:
+        short: Nearing vertical approach speed
+      type: float
+      default: 0.5
+      unit: m/s
+      min: 0.01
+      max: 5.0
+      decimal: 2
+    DCK_NEAR_XY_MAX:
+      description:
+        short: Nearing horizontal alignment tolerance
+      type: float
+      default: 0.3
+      unit: m
+      min: 0.01
+      max: 10.0
+      decimal: 2
+    DCK_FINAL_DIST:
+      description:
+        short: Final transition axial distance
+      type: float
+      default: 1.5
+      unit: m
+      min: 0.01
+      max: 20.0
+      decimal: 2
+    DCK_FINAL_VXY_MAX:
+      description:
+        short: Final transition relative horizontal speed limit
+      type: float
+      default: 0.2
+      unit: m/s
+      min: 0.01
+      max: 5.0
+      decimal: 2
+    DCK_FINAL_VEL:
+      description:
+        short: Final vertical approach speed
+      type: float
+      default: 0.15
+      unit: m/s
+      min: 0.01
+      max: 2.0
+      decimal: 2
+    DCK_DATA_TOUT:
+      description:
+        short: Maximum age of guidance data
+      type: float
+      default: 0.5
+      unit: s
+      min: 0.05
+      max: 2.0
+      decimal: 2
+    DCK_VISION_ONLY:
+      description:
+        short: Vision-only tracking without final approach
+      type: boolean
+      default: 0
