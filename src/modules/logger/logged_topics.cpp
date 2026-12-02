@@ -94,6 +94,8 @@ void LoggedTopics::add_default_topics()
 	add_optional_topic("landing_gear", 200);
 	add_optional_topic("landing_gear_wheel", 100);
 	add_optional_topic("landing_target_pose", 1000);
+	add_optional_topic("debug_array", 500);
+	add_optional_topic("docking_config", 500);
 	add_optional_topic("launch_detection_status", 200);
 	add_topic("logger_status", 200);
 	add_optional_topic("magnetometer_bias_estimate", 200);

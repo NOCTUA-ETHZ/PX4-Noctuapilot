@@ -5,6 +5,10 @@
 #####
 publications:
 
+  - topic: /fmu/out/debug_array
+    type: px4_msgs::msg::DebugArray
+    rate_limit: 2.
+
   - topic: /fmu/out/register_ext_component_reply
     type: px4_msgs::msg::RegisterExtComponentReply
 
