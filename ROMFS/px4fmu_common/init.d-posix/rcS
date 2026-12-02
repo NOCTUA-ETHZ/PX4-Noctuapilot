@@ -328,6 +328,11 @@ then
 	uxrce_dds_port="$PX4_UXRCE_DDS_PORT"
 fi
 
+if param greater -s DCK_DATA_TOUT 0
+then
+	docking_params start
+fi
+
 uxrce_dds_client start -t udp -p $uxrce_dds_port $uxrce_dds_ns
 
 if param greater -s ZENOH_ENABLE 0
