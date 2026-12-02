@@ -48,7 +48,7 @@ private:
    (_vision_only.get() == 0 || _vision_only.get() == 1) &&
    (_vision_only.get() != 0 || next.data[0] >= next.data[4]) && next.data[6] <= next.data[2];
   next.data[10] = valid ? 1.f : 0.f;
-  if (_first || std::memcmp(next.data, _last.data, sizeof(next.data)) != 0) { ++_revision; }
+  if (_first || std::memcmp(next.data, _last.data, 9 * sizeof(float)) != 0) { ++_revision; }
   next.data[9] = static_cast<float>(_revision); _first = false; _last = next; _pub.publish(next);
  }
  bool _first{true}; uint32_t _revision{0}; debug_array_s _last{};
