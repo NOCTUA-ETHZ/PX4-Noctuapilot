@@ -65,6 +65,7 @@ set(msg_files
 	DebugVect.msg
 	DeviceInformation.msg
 	DifferentialPressure.msg
+	DockingConfig.msg
 	DistanceSensor.msg
 	DistanceSensorModeChangeRequest.msg
 	DronecanNodeStatus.msg
