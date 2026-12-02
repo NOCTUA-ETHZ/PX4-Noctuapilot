@@ -1,0 +1,12 @@
+uint64 timestamp
+uint32 revision
+float32 app_z
+float32 app_acc
+float32 near_vel
+float32 near_xy_max
+float32 final_dist
+float32 final_vxy_max
+float32 final_vel
+float32 data_tout
+bool vision_only
+bool valid
