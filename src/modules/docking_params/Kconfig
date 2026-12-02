@@ -1,0 +1,4 @@
+menuconfig MODULES_DOCKING_PARAMS
+	bool "Noctua docking parameter bridge"
+	default n
+	depends on MODULES_UXRCE_DDS_CLIENT
