@@ -5,6 +5,10 @@
 #####
 publications:
 
+  - topic: /fmu/out/docking_config
+    type: px4_msgs::msg::DockingConfig
+    rate_limit: 2.
+
   - topic: /fmu/out/register_ext_component_reply
     type: px4_msgs::msg::RegisterExtComponentReply
 
