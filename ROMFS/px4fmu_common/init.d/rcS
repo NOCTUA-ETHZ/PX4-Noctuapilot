@@ -692,6 +692,12 @@ else
 	fi
 
 	#
+	# Start the Noctua docking parameter bridge.
+	if param greater -s DCK_DATA_TOUT 0
+	then
+		docking_params start
+	fi
+
 	# Start the logger.
 	#
 	set RC_LOGGING ${R}etc/init.d/rc.logging
